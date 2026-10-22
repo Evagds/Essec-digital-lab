@@ -1,8 +1,9 @@
 /* ESSEC Digital Lab v3 — calm, one task per screen, colour = meaning */
 :root{
-  --bg:#F8F9FC;--ink:#17243B;--ink2:#46516C;--ink3:#5A6480;
-  --acc:#727BC7;--acc-ink:#4A53A3;--surf:#EEF0FB;--card:#FFFFFF;
-  --line:#E2E5F0;--line2:#D3D7EA;
+  --bg:#FBF6F4;--ink:#3A2228;--ink2:#5E4248;--ink3:#7A5A60;
+  --acc:#D49AA4;--acc-ink:#9B4D5C;--surf:#F6E4E4;--card:#FFFFFF;
+  --line:#EFDFDC;--line2:#E3CBC8;
+  --rose:#A85A69;--rose-dark:#8E4555;--rose-soft:#F3DADB;--display:"Bricolage Grotesque",Inter,system-ui,sans-serif;
   --ok:#1C6A50;--ok-bg:#E8F4EE;--ok-line:#B9DDCB;
   --bad:#B42318;--bad-bg:#FDEEEC;--bad-line:#F4C7C1;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -393,3 +394,50 @@
 .app a.btn-secondary{color:var(--ink)}
 .app a.brand{color:inherit}
 .app button.jump{font-family:inherit}
+
+/* ===== v5: personal "rose" theme by Eva Godes Girard ===== */
+.app{font-family:Inter,system-ui,sans-serif}
+.h1,.h1-md,.h2,.m-title,.wordmark,.brand-name{font-family:var(--display);letter-spacing:-.02em}
+.topbar{background:rgba(251,246,244,.95)}
+.mark{background:var(--rose);border-radius:50%}
+.btn{border-radius:999px}
+.btn-primary,.app a.btn-primary{background:var(--rose);color:#fff}
+.btn-primary:hover,.app a.btn-primary:hover{background:var(--rose-dark)}
+.btn-secondary{border-radius:999px}
+.session-card,.mcard,.card,.tk,.panel{border-radius:26px}
+.session-card,.mcard{box-shadow:0 1px 2px rgba(58,34,40,.04),0 14px 34px -20px rgba(168,90,105,.35)}
+.progress-strip{background:rgba(251,246,244,.97)}
+.bar>span{background:var(--rose)}
+.badge-avail{background:var(--rose-soft);color:var(--acc-ink)}
+.score-xl{font-family:var(--display);color:var(--rose)}
+
+/* hero */
+.hero-rose{margin-top:28px;background:var(--rose-soft);border-radius:36px;padding:56px 56px 48px;position:relative;overflow:hidden}
+.wordmark{font-size:clamp(72px,14vw,176px);line-height:.86;font-weight:800;color:#BE6F7E;margin:0;letter-spacing:-.05em}
+.hero-tag{font-family:var(--display);font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:18px}
+.signature{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink2);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;align-self:flex-start}
+.signature b{font-weight:650;color:var(--ink)}
+.sig-dot{width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.03em}
+.hero-rose .lede{color:var(--ink2)}
+
+/* wall: likes & comments */
+.wall{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px}
+.like-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-size:15px;font-weight:650;cursor:pointer;color:var(--ink)}
+.like-btn:hover:not(:disabled){border-color:var(--rose)}
+.like-btn.is-on{background:var(--rose-soft);border-color:var(--rose);color:var(--acc-ink);cursor:default}
+.like-btn svg{color:var(--rose)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13.5px;font-weight:600;color:var(--ink)}
+.field input,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--rose)}
+.count{font-size:12.5px;color:var(--ink3);align-self:flex-end}
+.comments{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto;padding-right:4px}
+.comment{background:var(--bg);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.comment-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink3)}
+.comment-name{font-weight:650;color:var(--ink);font-size:14.5px}
+.comment-msg{font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.notice{font-size:14px;color:var(--ink3);background:var(--bg);border-radius:14px;padding:12px 14px}
+.footer b{color:var(--ink);font-weight:650}
+@media (max-width:960px){.wall{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.hero-rose{padding:32px 22px 28px;border-radius:26px;margin-top:16px}.wall{padding:22px}}

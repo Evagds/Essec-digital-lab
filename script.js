@@ -9,6 +9,12 @@
   var FILES = [{ id: "html", label: "index.html" }, { id: "css", label: "styles.css" }, { id: "js", label: "script.js" }];
   var CHECK = "M5 12.5l4.5 4.5L19 7.5", CROSS = "M6 6l12 12M18 6L6 18", ARROW = "M5 12h14M13 6l6 6-6 6";
   var STORE_KEY = "edl-best-s01";
+
+  /* Supabase (likes & comments). Paste your Project URL and anon / publishable key here.
+     The anon key is designed to be public: access is controlled by the table policies. */
+  var SUPABASE_URL = "";
+  var SUPABASE_ANON_KEY = "";
+  var LIKED_KEY = "edl-liked";
   var MAX_TOTAL = 26;
 
   var TOOLS = [
@@ -106,6 +112,8 @@
   function saveBest(v) { try { window.localStorage.setItem(STORE_KEY, String(v)); } catch (e) {} }
 
   var state = { view: "home", g: blank(), best: loadBest(), msg1: null, msg3: null };
+  var wall = { status: "off", likes: 0, comments: [], liked: (function () { try { return localStorage.getItem("edl-liked") === "1"; } catch (e) { return false; } })(),
+    name: "", msg: "", sending: false, formMsg: null };
 
   function evalAll(g) {
     var good1 = 0, bad1 = 0;
@@ -174,6 +182,7 @@
       var t = document.getElementById(el.dataset.target);
       if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
     },
+    like: function () { likeSite(); },
     retry: function () {
       state.g = blank(); state.msg1 = null; state.msg3 = null;
       render(); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -200,13 +209,15 @@
     var badge = e.allDone ? "Completed" : (e.doneCount > 0 ? e.doneCount + " of 5 done" : "Available");
     var cta = e.doneCount === 0 ? "Start" : (e.allDone ? "Play again" : "Continue");
     return '' +
-      '<section class="wrap hero fade" aria-labelledby="hero-h"><div class="stack g20" style="max-width:760px">' +
-        '<p class="eyebrow">ESSEC Digital Lab · Digital Platforms</p>' +
-        '<h1 class="h1" id="hero-h">Learn by Building.<br>Master by Doing.</h1>' +
+      '<div class="wrap"><section class="hero-rose fade" aria-labelledby="hero-h"><div class="stack g16">' +
+        '<p class="eyebrow">ESSEC · Digital Platforms</p>' +
+        '<h1 id="hero-h"><span class="wordmark" style="display:block">digital lab</span><span class="hero-tag" style="display:block">Learn by Building. Master by Doing.</span></h1>' +
         '<p class="lede">One page per guest speaker session. Read the key ideas, then play five quick missions that put them to work. Every answer gets instant feedback.</p>' +
+        '<span class="signature"><span class="sig-dot" aria-hidden="true">EG</span>A project by <b>Eva Godes Girard</b></span>' +
         '<div class="hero-actions"><a class="btn btn-primary btn-lg" href="#/session">' + (e.doneCount === 0 ? "Start Session 01" : "Continue Session 01") + " " + icon(ARROW, 18) + '</a>' +
         '<span class="meta">Session 01 · 5 missions · about 15 minutes</span></div>' +
-      '</div></section>' +
+      '</div></section></div>' +
+      '<div style="height:56px"></div>' +
       '<section class="wrap section" aria-labelledby="sessions-h">' +
         '<h2 class="label" id="sessions-h" style="margin-bottom:16px">Sessions</h2>' +
         '<div class="session-grid">' +
@@ -225,7 +236,80 @@
             '<h3 class="h2" id="s02-h">Coming soon</h3><p class="muted">Opens after the next guest speaker session.</p>' +
           '</article>' +
         '</div>' +
-      '</section>';
+      '</section>' +
+      '<section class="wrap section" id="wall" aria-labelledby="wall-h">' + wallHtml() + '</section>';
+  }
+
+  /* ================= LIKES & COMMENTS (Supabase) ================= */
+  function sbHeaders(extra) {
+    var h = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    if (SUPABASE_ANON_KEY.indexOf("eyJ") === 0) h.Authorization = "Bearer " + SUPABASE_ANON_KEY;
+    for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function wallReady() { return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+  function loadWall() {
+    if (!wallReady()) { wall.status = "off"; return; }
+    wall.status = "loading"; render();
+    var base = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/";
+    Promise.all([
+      fetch(base + "likes?select=id", { headers: sbHeaders({ Prefer: "count=exact", "Range-Unit": "items", Range: "0-0" }) }).then(function (r) {
+        if (!r.ok && r.status !== 206 && r.status !== 416) throw new Error("likes " + r.status);
+        var cr = r.headers.get("Content-Range") || ""; var n = parseInt(cr.split("/")[1], 10); return isNaN(n) ? 0 : n;
+      }),
+      fetch(base + "comments?select=name,message,created_at&order=created_at.desc&limit=50", { headers: sbHeaders({}) }).then(function (r) {
+        if (!r.ok) throw new Error("comments " + r.status); return r.json();
+      })
+    ]).then(function (res) { wall.likes = res[0]; wall.comments = res[1]; wall.status = "ready"; render(); })
+      .catch(function () { wall.status = "error"; render(); });
+  }
+  function likeSite() {
+    if (wall.liked || wall.status !== "ready") return;
+    wall.liked = true; wall.likes += 1; try { localStorage.setItem(LIKED_KEY, "1"); } catch (e) {}
+    render();
+    fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/likes", { method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body: "{}" })
+      .catch(function () { wall.liked = false; wall.likes -= 1; render(); });
+  }
+  function sendComment() {
+    var name = wall.name.trim(), msg = wall.msg.trim();
+    if (!name || !msg) { wall.formMsg = { ok: false, t: "Add your name and a message first." }; render(); return; }
+    wall.sending = true; render();
+    fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/comments", { method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ name: name.slice(0, 40), message: msg.slice(0, 280) }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        wall.comments.unshift({ name: name.slice(0, 40), message: msg.slice(0, 280), created_at: new Date().toISOString() });
+        wall.msg = ""; wall.sending = false; wall.formMsg = { ok: true, t: "Thank you! Your comment is on the wall." }; render();
+      })
+      .catch(function () { wall.sending = false; wall.formMsg = { ok: false, t: "Couldn’t send your comment. Please try again." }; render(); });
+  }
+  function timeAgo(iso) {
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago"; return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+  function wallHtml() {
+    var heart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="' + (wall.liked ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>';
+    var left = '<div class="stack g16"><p class="eyebrow">Your turn</p><h2 class="h2" id="wall-h">Did this help you revise?</h2>' +
+      '<p class="muted">Leave a like or a comment for Eva: what you learned, what to improve, or which session you want next.</p>';
+    if (wall.status === "off") {
+      return left + '<p class="notice">Likes and comments are coming soon.</p></div>';
+    }
+    left += '<div class="row"><button class="like-btn' + (wall.liked ? " is-on" : "") + '" type="button" data-act="like"' + (wall.liked || wall.status !== "ready" ? " disabled" : "") + ' aria-pressed="' + wall.liked + '">' + heart +
+      (wall.liked ? "Liked" : "Like this site") + '</button><span class="hint" aria-live="polite">' + (wall.status === "ready" ? wall.likes + (wall.likes === 1 ? " like" : " likes") + " · " + wall.comments.length + (wall.comments.length === 1 ? " comment" : " comments") : "") + '</span></div>' +
+      '<form class="stack g12" data-form="comment" novalidate>' +
+        '<div class="field"><label for="c-name">Your name</label><input id="c-name" data-field="name" maxlength="40" autocomplete="given-name" value="' + esc(wall.name) + '"></div>' +
+        '<div class="field"><label for="c-msg">Your comment</label><textarea id="c-msg" data-field="msg" maxlength="280">' + esc(wall.msg) + '</textarea><span class="count" id="c-count">' + wall.msg.length + ' / 280</span></div>' +
+        '<div class="row"><button class="btn btn-primary" type="submit"' + (wall.sending || wall.status !== "ready" ? " disabled" : "") + '>' + (wall.sending ? "Sending…" : "Post comment") + '</button>' +
+        (wall.formMsg ? '<span class="msg ' + (wall.formMsg.ok ? "ok" : "bad") + '" role="status">' + esc(wall.formMsg.t) + '</span>' : "") + '</div>' +
+      '</form></div>';
+    var right;
+    if (wall.status === "loading") right = '<p class="notice">Loading comments…</p>';
+    else if (wall.status === "error") right = '<p class="notice">Comments couldn’t load right now. Please refresh in a moment.</p>';
+    else if (!wall.comments.length) right = '<p class="notice">No comments yet. Be the first!</p>';
+    else right = '<ul class="comments" aria-label="Comments">' + wall.comments.map(function (c) {
+      return '<li class="comment"><div class="comment-top"><span class="comment-name">' + esc(c.name) + '</span><span>' + esc(timeAgo(c.created_at)) + '</span></div><p class="comment-msg">' + esc(c.message) + '</p></li>';
+    }).join("") + '</ul>';
+    return '<div class="wall">' + left + '<div class="stack g12"><p class="label">Comments</p>' + right + '</div></div>';
   }
 
   function cardHead(i, title, hId) {
@@ -402,6 +486,7 @@
         '<section class="block" aria-labelledby="missions-h"><div class="block-h"><h2 class="h3" id="missions-h">Five missions</h2><span class="hint">Feedback on every tap. Your best score is saved on this device.</span></div>' +
           '<div class="mlist">' + mission1() + mission2() + mission3() + mission4() + mission5() + '</div></section>' +
         results() +
+        '<section class="block" id="wall" aria-labelledby="wall-h" style="padding-bottom:72px">' + wallHtml() + '</section>' +
       '</div>';
   }
 
@@ -415,7 +500,8 @@
   /* ================= RENDER & ROUTING ================= */
   var app = document.getElementById("app");
   function render() {
-    var active = document.activeElement, key = null;
+    var active = document.activeElement, key = null, fieldId = null, selStart = 0, selEnd = 0;
+    if (active && active.dataset && active.dataset.field) { fieldId = active.id; selStart = active.selectionStart; selEnd = active.selectionEnd; }
     if (active && active.dataset && active.dataset.act) key = '[data-act="' + active.dataset.act + '"]' + (active.dataset.id ? '[data-id="' + active.dataset.id + '"]' : "") + (active.dataset.key ? '[data-key="' + active.dataset.key + '"]' : "") + (active.dataset.f ? '[data-f="' + active.dataset.f + '"]' : "");
     app.innerHTML = state.view === "session" ? viewSession() : (state.view === "soon" ? viewSoon() : viewHome());
     document.querySelectorAll("[data-nav]").forEach(function (a) {
@@ -424,6 +510,7 @@
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (key) { var el = app.querySelector(key); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+    if (fieldId) { var f = document.getElementById(fieldId); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(selStart, selEnd); } catch (e) {} } }
   }
   function route() {
     var h = window.location.hash;
@@ -441,7 +528,17 @@
     var fn = actions[el.dataset.act];
     if (fn) { ev.preventDefault(); fn(el); }
   });
+  document.addEventListener("input", function (ev) {
+    var f = ev.target.dataset && ev.target.dataset.field;
+    if (!f) return;
+    wall[f] = ev.target.value; wall.formMsg = null;
+    if (f === "msg") { var c = document.getElementById("c-count"); if (c) c.textContent = wall.msg.length + " / 280"; }
+  });
+  document.addEventListener("submit", function (ev) {
+    if (ev.target.dataset && ev.target.dataset.form === "comment") { ev.preventDefault(); sendComment(); }
+  });
   window.addEventListener("hashchange", route);
+  setTimeout(loadWall, 0);
   state.view = "";
   route();
 })();
