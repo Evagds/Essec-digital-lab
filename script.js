@@ -12,8 +12,8 @@
 
   /* Supabase (likes & comments). Paste your Project URL and anon / publishable key here.
      The anon key is designed to be public: access is controlled by the table policies. */
-  var SUPABASE_URL = "";
-  var SUPABASE_ANON_KEY = "";
+  var SUPABASE_URL = "https://oovkgdrycwswhxtdivkn.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_kcxry3Q-MpLDWfYFldwWbg_1oFkNsVI";
   var LIKED_KEY = "edl-liked";
   var MAX_TOTAL = 26;
 
