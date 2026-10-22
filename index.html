@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESSEC Digital Lab</title>
+  <meta name="description" content="Learn by Building. Master by Doing. Interactive challenges for each guest speaker session of the ESSEC Digital Platforms course.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>body{margin:0}</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#/" aria-label="ESSEC Digital Lab — home" style="text-decoration:none;color:inherit">
+          <span class="mark" aria-hidden="true">DL</span>
+          <span>
+            <span class="brand-name">ESSEC Digital Lab</span>
+            <span class="brand-sub">Digital Platforms</span>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Main">
+          <a class="navbtn" data-nav="home" href="#/" style="display:inline-flex;align-items:center;text-decoration:none">Home</a>
+          <a class="navbtn hide-sm" data-nav="session" href="#/session" style="display:inline-flex;align-items:center;text-decoration:none">01 · From Idea to Launch</a>
+          <a class="navbtn" data-nav="soon" href="#/soon" style="display:inline-flex;align-items:center;text-decoration:none"><span class="hide-sm">02 ·&nbsp;</span>Coming soon</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main" id="app" tabindex="-1"></main>
+
+    <footer class="footer">
+      <div class="wrap footer-in">
+        <span>ESSEC Digital Lab · Digital Platforms course</span>
+        <span>Session 01 content based on the LaunchLab guest session · Best scores are saved on this device only</span>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
