@@ -441,3 +441,13 @@
 .footer b{color:var(--ink);font-weight:650}
 @media (max-width:960px){.wall{grid-template-columns:1fr;gap:28px}}
 @media (max-width:640px){.hero-rose{padding:32px 22px 28px;border-radius:26px;margin-top:16px}.wall{padding:22px}}
+
+/* ===== v6: multiple sessions ===== */
+.session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.session-card.is-locked.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px;padding:22px 28px}
+.segbtn.plain{font-family:inherit;font-size:13.5px}
+.segctl{flex-wrap:wrap}
+.lmap.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1100px){.hide-md{display:none}}
+@media (max-width:960px){.session-grid{grid-template-columns:1fr}.lmap.six{grid-template-columns:1fr}}
+@media (max-width:640px){.session-card.is-locked.wide{padding:20px}.navbtn{padding:0 10px}}
