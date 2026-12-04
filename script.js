@@ -245,8 +245,229 @@
     ]
   };
 
-  var SESSIONS = { s01: S01, s02: S02 };
-  var ROUTES = { "#/session": "s01", "#/s01": "s01", "#/s02": "s02" };
+  /* ================= SESSION 03 · Cindy Leong, LinkedIn ================= */
+  var S03 = {
+    id: "s03", num: "03", route: "s03", storeKey: "edl-best-s03-v2",
+    title: "Connect & Influence Through LinkedIn", date: "13 November", speaker: "Cindy Leong · LinkedIn",
+    cardSpeakers: "with Cindy Leong · Head of Scaled Agency Growth, APAC, LinkedIn Marketing Solutions",
+    cardDesc: "Sell NoteSwap for Campus to universities: reach the whole buying group, get cited by AI, pick the right ad.",
+    eyebrow: "Session 03 · 13 November · LinkedIn",
+    lede: "NoteSwap now sells “NoteSwap for Campus” to universities. A university buys as a group, takes months to decide, and asks AI for a shortlist. Read the five ideas below, then win that group over on LinkedIn in five quick missions.",
+    credits: 'Speaker: Cindy Leong, Head of Scaled Agency Growth, APAC, LinkedIn Marketing Solutions. All figures come from her deck “Connect &amp; Influence Through LinkedIn” (ESSEC, 13 November), which cites LinkedIn, Bain &amp; Company, Forrester, 6sense, Similarweb and Meltwater. To go further: <a href="https://www.linkedin.com/help/lms/answer/a448491" target="_blank" rel="noopener">LinkedIn Marketing Academy</a>.',
+    ideasHint: "Ecosystem, audience, brand, ads",
+    mapTitle: "From the ecosystem to the ad",
+    prose: "LinkedIn joins the scale of a social network with the trust of a premium publisher. B2B buyers decide as a group, slowly, and from a short Day One list, so a brand must be known by the whole group and easy to defend. AI now writes that list too, and it trusts LinkedIn: original, structured content from real experts gets cited, and paid formats amplify what already works.",
+    missions: [
+      { id: "m1", key: "Ecosystem", c: C.violet, title: "Know the platform", type: "choice",
+        milestone: "Platform Understood",
+        idea: "LinkedIn has 1.3B+ members and grew from a job site to a feed to an ecosystem: from whom you know to what you know.",
+        takeaway: "LinkedIn sits where social scale meets publisher trust: 1.3B+ members, first-party professional data, and quality content people take seriously.",
+        scenario: "Your co-founder thinks LinkedIn is “just for CVs”. You open Cindy’s deck to show what the platform has become.",
+        steps: [
+          { q: "How many members does LinkedIn have worldwide?", correct: 2,
+            options: [{ label: "About 400 million", why: "That was the “job site” era, before 2017." },
+                      { label: "About 800 million", why: "That was the end of the “feed” era, before 2022." },
+                      { label: "More than 1.3 billion", why: "The deck: 1.3B+ members, 427M+ in APAC, and 3 new members every second." }] },
+          { q: "How has LinkedIn evolved since 2022?", correct: 0,
+            options: [{ label: "From a job site, to a feed, to an ecosystem of creators, video and thought leadership", why: "“From whom you know to what you know”: creator-led content, new video formats and executive thought leadership." },
+                      { label: "From a social network to a job board", why: "The other way round: it started as the job site." },
+                      { label: "It has stayed a place to post CVs", why: "Jobs are one part; LinkedIn now covers Hire, Learn, Market and Sell." }] },
+          { q: "Why is LinkedIn different from other social networks for advertisers?", correct: 1,
+            options: [{ label: "It has the most entertainment content", why: "Its strength is professional, quality content, not entertainment." },
+                      { label: "It combines social scale and first-party data with a premium publisher’s trust and attention", why: "The deck places LinkedIn between social media (scale, 1st-party data, engagement) and premium publishers (attentiveness, quality content, trust)." },
+                      { label: "It is the cheapest place to buy ads", why: "Price isn’t the argument; audience quality and trust are." }] }
+        ],
+        map: { role: "1.3B+ members, social scale with publisher trust.", link: "→ Where professionals decide" } },
+      { id: "m2", key: "B2B buying", c: C.amber, title: "Myth or fact?", type: "sort",
+        milestone: "Buying Journey Mapped",
+        idea: "B2B buying is slow and collective: about 10 months, 6 to 20+ people per buying group, and most buyers purchase from a “Day One” list of about 3 brands.",
+        takeaway: "Most buyers aren’t in market today, but they already have a Day One list. Be on it before the purchase starts, and be known by the whole group.",
+        scenario: "Your sales team shares its beliefs about how universities buy software. Sort each one using the deck’s data.",
+        choices: [{ id: "fact", label: "Fact" }, { id: "myth", label: "Myth" }],
+        items: [
+          { id: "inmarket", text: "Most B2B buyers are ready to buy right now", a: "myth", why: "The 95:5 rule: most buyers are not in market today." },
+          { id: "dayone", text: "86% of B2B buyers already have a “Day One” list of brands, and 92% buy from it", a: "fact", why: "Being on that short list (about 3 brands) before the search starts is decisive." },
+          { id: "lost", text: "Most lost deals go to a competitor", a: "myth", why: "40–60% of deals are lost to indecision, not to competition." },
+          { id: "months", text: "A B2B buying journey lasts about 10 months on average", a: "fact", why: "10.1 months (2025 B2B Buyer Experience)." },
+          { id: "experts", text: "Being known by a few experts in the group is enough", a: "myth", why: "Vendors known by the whole buying group are 20x more likely to be bought; only 4% of purchases went to vendors known by a few." },
+          { id: "genz", text: "Around 73% of B2B buyers are Millennials or Gen Z", a: "fact", why: "Digital natives now dominate buying groups, and 93% of them dislike traditional buying cycles." }
+        ],
+        map: { role: "Slow, collective journeys and a Day One list.", link: "→ Be known before they buy" } },
+      { id: "m3", key: "Buyability", c: C.slate, title: "Win the buying group", type: "choice",
+        milestone: "Buying Group Won",
+        idea: "Sell buyability, not capability: buyers fear messing up more than missing out, so make NoteSwap easy to defend, easy to compare, and recommended by peers.",
+        takeaway: "Fight indecision: help each buyer defend the choice, reach the whole group, and let happy customers speak for you.",
+        scenario: "A university’s buying group (IT, teaching staff, student services, finance) is considering NoteSwap for Campus. The decision has stalled.",
+        steps: [
+          { q: "What is the biggest threat to closing this deal?", correct: 2,
+            options: [{ label: "A cheaper competitor", why: "Competition matters less: 40% of deals get stuck because the buying group can’t agree." },
+                      { label: "Missing features", why: "Features rarely decide; group dynamics do." },
+                      { label: "Indecision: the group’s fear of messing up", why: "Rule #1: fear of messing up beats fear of missing out (Forrester, Bain & LinkedIn)." }] },
+          { q: "Which message best answers the buyers’ top “job to be done”?", correct: 0,
+            options: [{ label: "“40 universities run NoteSwap: here is the rollout plan and the support you get.”", why: "Rule #2: the top driver (34%) is feeling you could defend the decision if it went wrong." },
+                      { label: "“NoteSwap has 50 features.”", why: "That sells capability; 3 of the top 5 drivers are about group dynamics, not features." },
+                      { label: "“We are 20% cheaper.”", why: "Being cheaper barely moves the decision once vendors are shortlisted." }] },
+          { q: "NoteSwap is on the shortlist. What will most decide who gets bought?", correct: 1,
+            options: [{ label: "Promising a better product", why: "Promises barely count at this stage." },
+                      { label: "Proof of previous success and peer recommendations", why: "Rule #4: previous success makes a vendor 4x, and heavy recommendation 3x, more likely to win." },
+                      { label: "The lowest price", why: "“Was cheaper” scored lowest of the four drivers." }] },
+          { q: "Most of the group are digital natives. What do they expect from NoteSwap?", correct: 2,
+            options: [{ label: "A long PDF behind a sign-up form", why: "Digital natives expect ungated content, not forms." },
+                      { label: "A sales call before seeing any price or demo", why: "93% of Millennial and Gen Z buyers dislike traditional buying cycles." },
+                      { label: "Ungated content, video, and transparency about how its AI works", why: "The deck: B2B brands must be easy to compare and easy to buy from." }] }
+        ],
+        map: { role: "Make the choice easy to defend.", link: "→ Fight indecision" } },
+      { id: "m4", key: "AI visibility", c: C.blue, title: "Get cited by AI", type: "pick",
+        milestone: "Cited by AI",
+        idea: "83% of AI-assisted searches end without a click. LLMs shape what buyers see first, and LinkedIn shapes what LLMs trust: it is the #2 most-cited domain, #1 for professional questions.",
+        takeaway: "If AI can’t find you, it can’t recommend you. Original, structured, data-rich content from real experts, posted regularly, gets cited; virality doesn’t matter.",
+        scenario: "Buyers now ask an AI “What’s the best note-sharing platform for universities?”. You plan NoteSwap’s LinkedIn content so that AI cites it.",
+        instr: "Tap the six moves that help AI cite NoteSwap. Each weak move you tap costs a point.",
+        start: "Tap a move to test it.", doneMsg: "All six citable moves found.",
+        okMsg: "Yes: this helps AI find and cite you.",
+        items: [
+          { id: "article", good: true, tag: "Long-form article", text: "An 800–1,200-word LinkedIn article with clear headings and bullet lists", why: "" },
+          { id: "viral", good: false, text: "Wait until a post goes viral before investing in content", why: "You don’t need virality: 35% of citations come from members with fewer than 10K followers." },
+          { id: "data", good: true, tag: "Hard data", text: "Original numbers from NoteSwap’s campus pilot", why: "" },
+          { id: "experts", good: true, tag: "Trusted voices", text: "Founders and campus experts posting from their own profiles", why: "" },
+          { id: "copy", good: false, text: "Repost a competitor’s article with small edits", why: "72% of AI-cited content is original." },
+          { id: "guide", good: true, tag: "Decision guide", text: "A “How to choose a note-sharing platform” comparison guide", why: "" },
+          { id: "rhythm", good: true, tag: "Regular & fresh", text: "Educational posts 2–3 times a week", why: "" },
+          { id: "opinion", good: false, text: "Mostly personal updates and opinions, no new information", why: "AI cites new knowledge and depth over opinion pieces and personal updates." },
+          { id: "video", good: true, tag: "Native video", text: "Native video with a text caption and a real person speaking", why: "" }
+        ],
+        map: { role: "LinkedIn shapes what AI trusts.", link: "→ Found, cited, chosen" } },
+      { id: "m5", key: "Ad formats", c: C.berry, title: "Pick the right ad", type: "choice",
+        milestone: "Campaign Launched",
+        idea: "Paid amplification doesn’t buy citations; it powers the loop that earns them. Choose the format that fits the goal: Thought Leader, Event, Video, Conversation Ads and more.",
+        takeaway: "Start organic, then amplify what works with the right format: paid fuels engagement, LLM indexing and recommendation, which bring more discovery.",
+        scenario: "Your content is live. You now have a budget to amplify it on LinkedIn.",
+        steps: [
+          { q: "Can you pay LinkedIn to make AI cite NoteSwap?", correct: 1,
+            options: [{ label: "Yes: ad spend buys citations directly", why: "No: paid amplification doesn’t buy citations." },
+                      { label: "No, but paid amplification feeds the loop that earns them", why: "Paid → engagement → LLM indexing → recommendation → more discovery." },
+                      { label: "No: ads and AI visibility are unrelated", why: "They are linked: amplified posts gather the signals LLMs pick up." }] },
+          { q: "Your co-founder’s post on campus revision habits is doing well organically. How do you amplify it?", correct: 0,
+            options: [{ label: "Thought Leader Ads", why: "They promote posts by employees and executives; paid posts by individuals are more likely to appear in LLM answers." },
+                      { label: "Connected TV Ads", why: "CTV builds awareness on the big screen; it doesn’t amplify a person’s post." },
+                      { label: "Single Image Ads", why: "This would rebuild the message as a brand ad and lose the founder’s voice." }] },
+          { q: "You want university IT heads to sign up for a live demo webinar. Which format fits?", correct: 2,
+            options: [{ label: "Carousel Ads", why: "Good for telling a story card by card, not for driving event registrations." },
+                      { label: "Video Ads", why: "Good for showing the product, but not built around an event sign-up." },
+                      { label: "Event Ads", why: "They promote a LinkedIn Event and drive registrations." }] },
+          { q: "You want a personal dialogue in the inbox, with “Tell me more” buttons. Which format?", correct: 1,
+            options: [{ label: "Single Image Ads", why: "These appear in the feed, not in messaging." },
+                      { label: "Conversation Ads", why: "Sponsored Messaging: a choose-your-path conversation in LinkedIn Messaging." },
+                      { label: "Newsletter and Article Ads", why: "These amplify long-form content in the feed." }] }
+        ],
+        map: { role: "Amplify what works, with the right format.", link: "NoteSwap is on the Day One list" } }
+    ]
+  };
+
+  var SESSIONS = { s01: S01, s02: S02, s03: S03 };
+  var ROUTES = { "#/session": "s01", "#/s01": "s01", "#/s02": "s02", "#/s03": "s03" };
+
+  /* ================= DOODLES: one hand-drawn symbol per mission ================= */
+  var ICO = {
+    s01: ["palette", "code", "branch", "rocket", "db"],
+    s02: ["sliders", "chain", "search", "bulb", "eye"],
+    s03: ["globe", "people", "shield", "sparkle", "megaphone"]
+  };
+  Object.keys(ICO).forEach(function (k) { SESSIONS[k].missions.forEach(function (m, i) { m.ico = ICO[k][i]; }); });
+  var DOODLES = {
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1.5-1.6-1.5-3 0-1 .8-2 2-2H17a4 4 0 0 0 4-4c0-4-4-7-9-7z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/>',
+    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    branch: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 4.5-6 3.5-11.5 8.5"/>',
+    rocket: '<path d="M9.5 14.5l-3-3c1.2-4 4.6-7.6 11.5-8.5.4 6.9-3.2 10.3-8.5 11.5zM6.5 11.5L4 11l2.5-3h4M12.5 17.5l.5 2.5 3-2.5v-4M5 19c.5-1.5 1.5-2.5 3-3"/><circle cx="14.5" cy="9.5" r="1.6"/>',
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+    sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    chain: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-3.5"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z"/>',
+    people: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5M15 14.3c2.6-.4 4.9 1 5.5 4.2"/>',
+    shield: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    sparkle: '<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    megaphone: '<path d="M3 10v4h3l7 4V6l-7 4H3zM16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>'
+  };
+  function doodle(name, size) {
+    return '<svg class="doodle" width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (DOODLES[name] || "") + '</svg>';
+  }
+
+  /* ================= MEMO, the memory brain ================= */
+  function brainSvg(mood, size) {
+    var ink = "#3B348F", face;
+    if (mood === "happy" || mood === "party") {
+      face = '<path d="M43 57q5-6 10 0M67 57q5-6 10 0" stroke="' + ink + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+        '<path d="M51 64q9 12 18 0z" fill="' + ink + '"/><path d="M55 68q5 4 10 0" fill="#FF8FA6"/>';
+    } else if (mood === "oops") {
+      face = '<circle cx="48" cy="58" r="3.6" fill="' + ink + '"/><circle cx="72" cy="58" r="3.6" fill="' + ink + '"/>' +
+        '<path d="M42 50l9 2.5M78 50l-9 2.5" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M52 70q4-4 8 0t8 0" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M88 40q3 6 0 8q-3-2 0-8z" fill="#7FC4FF"/>';
+    } else {
+      face = '<ellipse cx="48" cy="58" rx="3.6" ry="4.6" fill="' + ink + '"/><ellipse cx="72" cy="58" rx="3.6" ry="4.6" fill="' + ink + '"/>' +
+        '<circle cx="49.3" cy="56.4" r="1.3" fill="#fff"/><circle cx="73.3" cy="56.4" r="1.3" fill="#fff"/>' +
+        '<path d="M53 66q7 6 14 0" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }
+    var sparkles = mood === "party" || mood === "happy"
+      ? '<g class="memo-spark" fill="#FFC93C"><path d="M14 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M106 14l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>' + (mood === "party" ? '<path d="M110 70l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>' : "") + '</g>' : "";
+    return '<svg class="brain" width="' + size + '" height="' + Math.round(size * 0.84) + '" viewBox="0 0 120 100" aria-hidden="true">' +
+      '<ellipse cx="60" cy="95" rx="34" ry="4" fill="rgba(30,42,68,.12)"/>' +
+      '<path d="M30 80C14 80 7 66 13 55C3 46 9 28 24 28C26 15 42 9 53 17C61 7 79 9 83 21C97 19 109 32 103 46C113 56 107 75 92 77C88 88 72 90 64 84C56 90 40 90 30 80Z" fill="#C9C4FF" stroke="#4B44C2" stroke-width="3.2" stroke-linejoin="round"/>' +
+      '<g stroke="#4B44C2" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"><path d="M60 19c-4 10 4 14-2 24"/><path d="M28 41c6-4 12 0 10 6"/><path d="M90 37c-6-2-10 4-6 10"/><path d="M33 70c4-3 8-1 9 2"/><path d="M86 70c-4-3-8-1-9 2"/></g>' +
+      '<ellipse cx="38" cy="66" rx="5.5" ry="3.4" fill="#FF9FB4" opacity=".55"/><ellipse cx="82" cy="66" rx="5.5" ry="3.4" fill="#FF9FB4" opacity=".55"/>' +
+      face + sparkles + '</svg>';
+  }
+  var TIPS = [
+    "Hi, I’m Memo! Testing yourself beats rereading: that’s why every idea comes with a mission.",
+    "Try to recall an idea before you flip its memory card. The effort is what makes it stick.",
+    "Come back in a few days and play again: spaced practice beats cramming the night before.",
+    "Got one wrong? Great. A mistake plus feedback is one of the best ways to remember.",
+    "Mix it up: switching between sessions helps you tell the ideas apart."
+  ];
+  var HAPPY = ["Yes! Stored in memory.", "Nice one, +1!", "That one will stick.", "Brain gain!", "Correct: filed away."];
+  var OOPS = ["Oops! Read why, and it’ll stick.", "Not quite. Mistakes help you remember.", "−1, but now you know why.", "Close! Check the explanation."];
+  var memo = { mood: "idle", text: "", at: 0, n: 0, timer: null };
+  function memoSay(mood, text) {
+    memo.mood = mood; memo.text = text; memo.at = Date.now(); memo.n++;
+    updateMemo(true);
+  }
+  function pickOne(a) { return a[memo.n % a.length]; }
+  var memoEl = document.createElement("div");
+  memoEl.className = "memo";
+  memoEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(memoEl);
+  function updateMemo(bounce) {
+    var S = SESSIONS[state.view];
+    if (!S) { memoEl.innerHTML = ""; memoEl.hidden = true; return; }
+    memoEl.hidden = false;
+    var e = evalSession(S), pct = Math.round(100 * e.total / e.maxTotal);
+    var show = memo.text && Date.now() - memo.at < 4200;
+    memoEl.innerHTML = (show ? '<p class="memo-bubble ' + memo.mood + '">' + esc(memo.text) + '</p>' : "") +
+      '<button class="memo-btn' + (bounce ? " bounce" : "") + '" type="button" data-act="memotip" aria-label="Memo, your memory buddy: ' + e.total + ' of ' + e.maxTotal + ' points remembered. Tap for a study tip.">' +
+      brainSvg(show ? memo.mood : (e.allDone ? "happy" : "idle"), 74) +
+      '<span class="memo-meter" aria-hidden="true"><span style="width:' + pct + '%"></span></span><span class="memo-score" aria-hidden="true">' + e.total + " / " + e.maxTotal + '</span></button>';
+    clearTimeout(memo.timer);
+    if (show) memo.timer = setTimeout(function () { updateMemo(false); }, 4300 - (Date.now() - memo.at));
+  }
+  function confetti() {
+    try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+    var box = document.createElement("div"), cols = ["#4453D6", "#FFC93C", "#5B4FC4", "#1D5BD8", "#9A5B00", "#C9C4FF", "#1C6A50"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 40; i++) {
+      var p = document.createElement("span");
+      p.style.left = Math.random() * 100 + "%"; p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.animationDuration = (1.6 + Math.random()) + "s";
+      p.style.transform = "rotate(" + Math.round(Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 3200);
+  }
+  var brandMark = document.querySelector(".mark");
+  if (brandMark) { brandMark.innerHTML = brainSvg("idle", 38); brandMark.classList.add("mark-brain"); }
 
   /* ================= GAME STATE ================= */
   function blankMission(m) {
@@ -265,7 +486,7 @@
     return m.steps.length;
   }
 
-  var state = { view: "home", g: {}, best: {}, msg: {} };
+  var state = { view: "home", g: {}, best: {}, msg: {}, flip: {}, done: {}, tip: 0 };
   Object.keys(SESSIONS).forEach(function (k) { state.g[k] = blankSession(SESSIONS[k]); state.best[k] = loadBest(SESSIONS[k]); });
 
   function evalMission(m, s) {
@@ -293,7 +514,13 @@
   function afterChange(S) {
     var e = evalSession(S), b = state.best[S.id];
     if (e.allDone && (b == null || e.total > b)) { state.best[S.id] = e.total; saveBest(S, e.total); }
+    if (e.allDone && !state.done[S.id]) {
+      state.done[S.id] = true;
+      memo.mood = "party"; memo.text = "Session complete! " + e.total + " / " + e.maxTotal + " points in memory."; memo.at = Date.now(); memo.n++;
+      setTimeout(confetti, 50);
+    }
     render();
+    updateMemo(true);
   }
   function findMission(el) {
     var S = SESSIONS[el.dataset.s]; if (!S) return null;
@@ -308,12 +535,13 @@
       var x = f.m.items.filter(function (i) { return i.id === el.dataset.id; })[0];
       if (!x || f.s.tapped[x.id] || evalMission(f.m, f.s).done) return;
       f.s.tapped[x.id] = true;
-      state.msg[f.S.id + f.m.id] = x.good ? { ok: true, t: "Yes: “" + x.tag + "” is an ingredient." } : { ok: false, t: "−1 point. " + x.why };
-      afterChange(f.S);
+      state.msg[f.S.id + f.m.id] = x.good ? { ok: true, t: f.m.okMsg || ("Yes: “" + x.tag + "” is an ingredient.") } : { ok: false, t: "−1 point. " + x.why };
+      react(x.good); afterChange(f.S);
     },
     sort: function (el) {
       var f = findMission(el); if (!f || f.s.ans[el.dataset.id]) return;
-      f.s.ans[el.dataset.id] = el.dataset.c; afterChange(f.S);
+      f.s.ans[el.dataset.id] = el.dataset.c;
+      react(f.m.items.filter(function (i) { return i.id === el.dataset.id; })[0].a === el.dataset.c); afterChange(f.S);
     },
     seq: function (el) {
       var f = findMission(el); if (!f) return;
@@ -327,11 +555,12 @@
         f.s.wrong.push({ tapped: id, expected: expected }); f.s.flash = id;
         state.msg[key] = { ok: false, t: "−1 point. Not yet: " + f.m.wrong(f.m.info[expected]) };
       }
-      afterChange(f.S);
+      react(id === expected); afterChange(f.S);
     },
     choose: function (el) {
       var f = findMission(el); if (!f || f.s.p[f.s.cur] != null) return;
-      f.s.p[f.s.cur] = parseInt(el.dataset.i, 10); afterChange(f.S);
+      f.s.p[f.s.cur] = parseInt(el.dataset.i, 10);
+      react(f.s.p[f.s.cur] === f.m.steps[f.s.cur].correct); afterChange(f.S);
     },
     next: function (el) {
       var f = findMission(el); if (!f) return;
@@ -345,12 +574,31 @@
     },
     retry: function (el) {
       var S = SESSIONS[el.dataset.s]; if (!S) return;
-      state.g[S.id] = blankSession(S);
+      state.g[S.id] = blankSession(S); state.done[S.id] = false; memo.text = "";
       Object.keys(state.msg).forEach(function (k) { if (k.indexOf(S.id) === 0) delete state.msg[k]; });
       render(); window.scrollTo({ top: 0, behavior: "smooth" });
     },
-    like: function () { likeSite(); }
+    like: function () { likeSite(); },
+    flip: function (el) {
+      var k = el.dataset.k, on = !state.flip[k];
+      state.flip[k] = on; el.classList.toggle("is-flipped", on); el.setAttribute("aria-expanded", String(on));
+      var S = SESSIONS[el.dataset.s];
+      if (on && S && S.missions.every(function (m, i) { return state.flip[S.id + i]; })) memoSay("happy", "All five ideas recalled. Now put them to work!");
+    },
+    flipall: function (el) {
+      var S = SESSIONS[el.dataset.s]; if (!S) return;
+      var all = S.missions.every(function (m, i) { return state.flip[S.id + i]; });
+      S.missions.forEach(function (m, i) { state.flip[S.id + i] = !all; });
+      app.querySelectorAll('.flip[data-s="' + S.id + '"]').forEach(function (c) { c.classList.toggle("is-flipped", !all); c.setAttribute("aria-expanded", String(!all)); });
+      el.textContent = all ? "Show all" : "Hide all";
+    },
+    memotip: function () { state.tip = (state.tip + 1) % TIPS.length; memoSay("happy", TIPS[state.tip]); },
+    hometip: function () {
+      state.tip = (state.tip + 1) % TIPS.length; render();
+      var b = app.querySelector(".hero-brain"); if (b) { b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce"); b.focus({ preventScroll: true }); }
+    }
   };
+  function react(ok) { memo.mood = ok ? "happy" : "oops"; memo.text = pickOne(ok ? HAPPY : OOPS); memo.at = Date.now(); memo.n++; }
 
   /* ================= HELPERS ================= */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -361,7 +609,7 @@
   function chipRow(S) {
     return S.missions.map(function (m, i) {
       return (i > 0 ? '<span class="tarrow" aria-hidden="true">' + icon("M9 6l6 6-6 6", 12, 2.4) + "</span>" : "") +
-        '<span class="tchip" style="background:' + m.c[1] + ";color:" + m.c[0] + '"><span class="tdot" style="background:' + m.c[0] + '"></span>' + esc(m.key) + "</span>";
+        '<span class="tchip" style="background:' + m.c[1] + ";color:" + m.c[0] + '">' + doodle(m.ico, 14) + esc(m.key) + "</span>";
     }).join("");
   }
 
@@ -380,24 +628,32 @@
         '<a class="btn btn-primary" href="#/' + S.route + '">' + cta + '</a></div>' +
     '</article>';
   }
+  function heroMemo() {
+    var got = 0, max = 0;
+    Object.keys(SESSIONS).forEach(function (k) { var S = SESSIONS[k], e = evalSession(S); max += e.maxTotal; got += state.best[k] || 0; });
+    return '<div class="hero-memo"><p class="memo-bubble big" aria-live="polite">' + esc(TIPS[state.tip]) + '</p>' +
+      '<button class="hero-brain" type="button" data-act="hometip" aria-label="Memo, your memory buddy. Tap for another study tip.">' + brainSvg(state.tip ? "happy" : "idle", 190) + '</button>' +
+      '<div class="memo-total"><span class="label">Memo remembers</span><span class="memo-meter wide" aria-hidden="true"><span style="width:' + Math.round(100 * got / max) + '%"></span></span>' +
+      '<span class="hint">' + got + ' / ' + max + ' points across your best scores</span></div></div>';
+  }
   function viewHome() {
     return '' +
-      '<div class="wrap"><section class="hero-rose fade" aria-labelledby="hero-h"><div class="stack g16">' +
+      '<div class="wrap"><section class="hero-rose fade" aria-labelledby="hero-h"><div class="hero-grid"><div class="stack g16">' +
         '<p class="eyebrow">ESSEC · Digital Platforms</p>' +
-        '<h1 id="hero-h"><span class="wordmark" style="display:block">digital lab</span><span class="hero-tag" style="display:block">Learn by Building. Master by Doing.</span></h1>' +
+        '<h1 id="hero-h"><span class="wordmark" style="display:block">digital lab</span><span class="hero-tag" style="display:block">Learn by Building. <mark class="hl">Master by Doing.</mark></span></h1>' +
         '<p class="lede">One page per guest speaker session. Read the key ideas, then play five quick missions that put them to work. Every answer gets instant feedback.</p>' +
         '<span class="signature"><span class="sig-dot" aria-hidden="true">EG</span>A project by <b>Eva Godes Girard</b></span>' +
         '<div class="hero-actions"><button class="btn btn-primary btn-lg" type="button" data-act="jump" data-target="sessions">Choose a session ' + icon("M12 5v14M6 13l6 6 6-6", 18) + '</button>' +
-        '<span class="meta">2 sessions · 10 missions · about 15 minutes each</span></div>' +
-      '</div></section></div>' +
+        '<span class="meta">3 sessions · 15 missions · about 15 minutes each</span></div>' +
+      '</div>' + heroMemo() + '</div></section></div>' +
       '<div style="height:56px"></div>' +
       '<section class="wrap section" id="sessions" aria-labelledby="sessions-h" style="scroll-margin-top:90px">' +
         '<h2 class="label" id="sessions-h" style="margin-bottom:16px">Sessions</h2>' +
-        '<div class="session-grid">' + sessionCard(S01, false) + sessionCard(S02, true) +
-          '<article class="session-card is-locked wide" aria-labelledby="s03-h">' +
+        '<div class="session-grid">' + sessionCard(S01, false) + sessionCard(S02, false) + sessionCard(S03, true) +
+          '<article class="session-card is-locked" aria-labelledby="s04-h">' +
+            '<div class="card-top"><span class="num">Session 04</span><span class="badge badge-lock">Locked</span></div>' +
             '<div class="lock-ico" aria-hidden="true">' + LOCK + '</div>' +
-            '<div class="stack g4" style="flex:1"><span class="num">Session 03</span><h3 class="h3" id="s03-h">Coming soon</h3><p class="muted small">Opens after the next guest speaker session.</p></div>' +
-            '<span class="badge badge-lock">Locked</span>' +
+            '<div class="stack g4" style="flex:1"><h3 class="h2" id="s04-h">Coming soon</h3><p class="muted small">Opens after the next guest speaker session.</p></div>' +
           '</article>' +
         '</div>' +
       '</section>' +
@@ -406,7 +662,7 @@
 
   /* ================= MISSIONS ================= */
   function cardHead(S, m, i, r) {
-    return '<div class="mcard-head"><span class="tool-tag" style="background:' + m.c[1] + ";color:" + m.c[0] + '">0' + (i + 1) + " · " + esc(m.key) + '</span>' +
+    return '<div class="mcard-head"><span class="tool-tag" style="background:' + m.c[1] + ";color:" + m.c[0] + '">' + doodle(m.ico, 16) + '0' + (i + 1) + " · " + esc(m.key) + '</span>' +
       '<span class="score-chip' + (r.done ? " is-done" : "") + '">' + (r.done ? r.score + " / " + r.max + " pts" : r.progress) + '</span></div>' +
       '<h3 class="m-title" id="' + S.id + m.id + '-h">' + esc(m.title) + '</h3>' +
       '<p class="m-scn">' + esc(m.scenario) + '</p>' + (m.instr ? '<p class="m-instr">' + esc(m.instr) + '</p>' : "");
@@ -424,7 +680,7 @@
     var items = m.items.map(function (x) {
       var t = !!s.tapped[x.id];
       return '<button class="tap' + (t ? (x.good ? " is-ok" : " is-bad") : "") + '" type="button" data-act="pick"' + attrs(S, m) + ' data-id="' + x.id + '"' + (t || r.done ? " disabled" : "") + '>' +
-        '<span>' + esc(x.text) + '</span>' + (t ? '<span class="tap-tag">' + (x.good ? "✓ " + esc(x.tag) : "✕ Vague") + '</span>' : "") + '</button>';
+        '<span>' + esc(x.text) + '</span>' + (t ? '<span class="tap-tag">' + (x.good ? "✓ " + esc(x.tag) : (m.okMsg ? "✕ Weak signal" : "✕ Vague")) + '</span>' : "") + '</button>';
     }).join("");
     return '<div class="tap-grid" role="group" aria-labelledby="' + S.id + m.id + '-h">' + items + '</div>' + msgLine(S, m, r.done ? m.doneMsg : m.start);
   }
@@ -458,7 +714,7 @@
     var n2cls = "node" + (r >= 3 ? " is-done" : (r >= 1 ? " is-active" : ""));
     var n2 = r >= 3 ? "Deployed" : (r === 2 ? "Repo imported" : (r === 1 ? "Signed in" : "Not connected"));
     var site = r >= 3
-      ? '<span class="site-name">NoteSwap</span><span class="site-btn" style="background:' + (r >= 4 ? "#B45309" : "#3A2228") + '">Share your notes</span><span class="site-ver">' + (r >= 4 ? "Version 2 · after your push" : "Version 1") + '</span>'
+      ? '<span class="site-name">NoteSwap</span><span class="site-btn" style="background:' + (r >= 4 ? "#B45309" : "#1E2A44") + '">Share your notes</span><span class="site-ver">' + (r >= 4 ? "Version 2 · after your push" : "Version 1") + '</span>'
       : '<span class="site-ver">Live site: nothing deployed yet</span>';
     var arrow = '<span class="pipe-arrow" aria-hidden="true">' + icon(ARROW, 16, 2.2) + '</span>';
     return '<div class="sim" aria-label="Deployment simulation"><div class="sim-bar"><span class="sim-url">' + (r >= 3 ? "noteswap.vercel.app (simulated)" : "vercel.com/new") + '</span><span class="sim-tag">Simulation</span></div>' +
@@ -498,7 +754,7 @@
     S.missions.forEach(function (m, i) {
       var s = g[m.id];
       function add(o) { o.m = m; o.i = i; out.push(o); }
-      if (m.type === "pick") m.items.forEach(function (x) { if (!x.good && s.tapped[x.id]) add({ q: "A vague line in your prompt", yours: "“" + x.text + "”", correct: "Leave it out", why: x.why }); });
+      if (m.type === "pick") m.items.forEach(function (x) { if (!x.good && s.tapped[x.id]) add({ q: m.okMsg ? "A weak signal you picked" : "A vague line in your prompt", yours: "“" + x.text + "”", correct: "Leave it out", why: x.why }); });
       if (m.type === "sort") m.items.forEach(function (x) { var a = s.ans[x.id]; if (a && a !== x.a) add({ q: "“" + x.text + "”", yours: labelOf(m, a), correct: labelOf(m, x.a), why: x.why }); });
       if (m.type === "seq") s.wrong.forEach(function (w) { add({ q: m.mistakeQ, yours: m.info[w.tapped].t, correct: m.info[w.expected].t, why: m.info[w.expected].d + "." }); });
       if (m.type === "choice") s.p.forEach(function (p, j) { var st = m.steps[j]; if (p !== st.correct) add({ q: st.q, yours: st.options[p].label, correct: st.options[st.correct].label, why: st.options[st.correct].why }); });
@@ -521,7 +777,7 @@
     if (e.allDone && mk.length) {
       mkHtml = '<details class="more"><summary>Review my mistakes (' + mk.length + ')</summary><div class="stack g12" style="padding:0 16px 16px">' +
         mk.map(function (x) {
-          return '<div class="stack g8" style="border-top:1px solid #EFDFDC;padding-top:12px"><span class="tool-tag" style="background:' + x.m.c[1] + ";color:" + x.m.c[0] + '">0' + (x.i + 1) + " · " + esc(x.m.key) + '</span>' +
+          return '<div class="stack g8" style="border-top:1px solid #E7E4DA;padding-top:12px"><span class="tool-tag" style="background:' + x.m.c[1] + ";color:" + x.m.c[0] + '">0' + (x.i + 1) + " · " + esc(x.m.key) + '</span>' +
             '<p style="font-weight:600">' + esc(x.q) + '</p><div class="ans-grid"><div class="ans bad"><span class="ans-k">Your answer</span><span>' + esc(x.yours) + '</span></div>' +
             '<div class="ans ok"><span class="ans-k">Better answer</span><span>' + esc(x.correct) + '</span></div></div><p class="muted small">' + esc(x.why) + '</p></div>';
         }).join("") + '</div></details>';
@@ -542,11 +798,16 @@
     var e = evalSession(S), best = state.best[S.id];
     var jumps = S.missions.map(function (m, i) {
       var d = e.r[i].done;
-      return '<button class="jump" type="button" data-act="jump" data-target="' + S.id + '-' + m.id + '" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer;background:' + (d ? m.c[1] : "#FFFFFF") + ";color:" + m.c[0] + ";border:1px solid " + (d ? m.c[1] : "#EFDFDC") + '">' +
+      return '<button class="jump" type="button" data-act="jump" data-target="' + S.id + '-' + m.id + '" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer;background:' + (d ? m.c[1] : "#FFFFFF") + ";color:" + m.c[0] + ";border:1px solid " + (d ? m.c[1] : "#E7E4DA") + '">' +
         (d ? '<span class="jump-mark" aria-hidden="true" style="background:' + m.c[0] + '">' + icon(CHECK, 10, 3.4) + '</span>' : "") + "0" + (i + 1) + " " + esc(m.key) + '</button>';
-    }).join("") + '<button class="jump" type="button" data-act="jump" data-target="results" style="display:inline-flex;align-items:center;font-size:13px;font-weight:600;border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer;background:#FFFFFF;color:#3A2228;border:1px solid #EFDFDC">Results</button>';
+    }).join("") + '<button class="jump" type="button" data-act="jump" data-target="results" style="display:inline-flex;align-items:center;font-size:13px;font-weight:600;border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer;background:#FFFFFF;color:#1E2A44;border:1px solid #E7E4DA">Results</button>';
+    var allFlipped = S.missions.every(function (m, i) { return state.flip[S.id + i]; });
     var ideas = S.missions.map(function (m, i) {
-      return '<li class="tk" style="border-top-color:' + m.c[0] + '"><span class="tk-n" style="color:' + m.c[0] + '">0' + (i + 1) + " · " + esc(m.key) + '</span><span class="tk-t">' + esc(m.idea) + '</span></li>';
+      var k = S.id + i, on = !!state.flip[k];
+      return '<li><button class="flip' + (on ? " is-flipped" : "") + '" type="button" data-act="flip" data-s="' + S.id + '" data-k="' + k + '" aria-expanded="' + on + '">' +
+        '<span class="flip-in"><span class="face front" style="border-top-color:' + m.c[0] + '"><span class="doodle-big" style="background:' + m.c[1] + ";color:" + m.c[0] + '">' + doodle(m.ico, 30) + '</span>' +
+        '<span class="tk-n" style="color:' + m.c[0] + '">0' + (i + 1) + " · " + esc(m.key) + '</span><span class="flip-hint">Can you recall it? Tap to flip</span></span>' +
+        '<span class="face back" style="border-top-color:' + m.c[0] + '"><span class="tk-n" style="color:' + m.c[0] + '">0' + (i + 1) + " · " + esc(m.key) + '</span><span class="tk-t">' + esc(m.idea) + '</span></span></span></button></li>';
     }).join("");
     var cards = S.missions.map(function (m, i) { return missionCard(S, m, i, e.r[i]); }).join("");
     return '' +
@@ -555,7 +816,7 @@
       '<div class="wrap">' +
         '<section class="s-hero" aria-labelledby="s-h"><p class="eyebrow">' + esc(S.eyebrow) + '</p><h1 class="h1-md" id="s-h">' + esc(S.title) + '</h1>' +
           '<p class="lede">' + esc(S.lede) + '</p><p class="hint">' + S.credits + '</p></section>' +
-        '<section class="block" aria-labelledby="ideas-h"><div class="block-h"><h2 class="h3" id="ideas-h">Five ideas to remember</h2><span class="hint">' + esc(S.ideasHint) + '</span></div><ol class="tk-grid">' + ideas + '</ol></section>' +
+        '<section class="block" aria-labelledby="ideas-h"><div class="block-h"><h2 class="h3" id="ideas-h">Five memory cards</h2><span class="row" style="gap:12px"><span class="hint">Try to recall each idea, then flip the card.</span><button class="btn btn-secondary btn-sm" type="button" data-act="flipall" data-s="' + S.id + '">' + (allFlipped ? "Hide all" : "Show all") + '</button></span></div><ol class="tk-grid flip-grid">' + ideas + '</ol></section>' +
         '<section class="block" aria-labelledby="missions-h"><div class="block-h"><h2 class="h3" id="missions-h">Five missions</h2><span class="hint">Feedback on every tap. Your best score is saved on this device.</span></div>' +
           '<div class="mlist">' + cards + '</div></section>' +
         results(S, e) +
@@ -565,9 +826,9 @@
 
   function viewSoon() {
     return '<section class="wrap page fade"><div class="card locked-card"><span class="lock-xl" aria-hidden="true">' + LOCK + '</span>' +
-      '<p class="eyebrow">Session 03</p><h1 class="h1-md">Coming soon</h1>' +
+      '<p class="eyebrow">Session 04</p><h1 class="h1-md">Coming soon</h1>' +
       '<p class="lede" style="max-width:460px">This page opens after the next guest speaker session, with the same format: five ideas to remember, then five quick missions.</p>' +
-      '<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#/s02">Go to Session 02</a><a class="btn btn-secondary" href="#/">Back to home</a></div></div></section>';
+      '<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#/s03">Go to Session 03</a><a class="btn btn-secondary" href="#/">Back to home</a></div></div></section>';
   }
 
   /* ================= LIKES & COMMENTS (Supabase) ================= */
@@ -670,6 +931,8 @@
     render();
     if (changed) window.scrollTo(0, 0);
     var S = SESSIONS[view];
+    memo.text = ""; updateMemo(false);
+    document.querySelectorAll(".confetti").forEach(function (c) { c.remove(); });
     document.title = S ? "Session " + S.num + " · " + S.title + " · ESSEC Digital Lab" : (view === "soon" ? "Coming soon · ESSEC Digital Lab" : "ESSEC Digital Lab · Eva Godes Girard");
   }
 

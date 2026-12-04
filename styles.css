@@ -1,9 +1,9 @@
 /* ESSEC Digital Lab v3 — calm, one task per screen, colour = meaning */
 :root{
-  --bg:#FBF6F4;--ink:#3A2228;--ink2:#5E4248;--ink3:#7A5A60;
-  --acc:#D49AA4;--acc-ink:#9B4D5C;--surf:#F6E4E4;--card:#FFFFFF;
-  --line:#EFDFDC;--line2:#E3CBC8;
-  --rose:#A85A69;--rose-dark:#8E4555;--rose-soft:#F3DADB;--display:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+  --bg:#F7F5EF;--ink:#1E2A44;--ink2:#47506B;--ink3:#646C88;
+  --acc:#8E97F2;--acc-ink:#3B47C4;--surf:#ECEEFB;--card:#FFFFFF;--hl:#FFE27A;--brain:#C9C4FF;--brain-ink:#4B44C2;
+  --line:#E7E4DA;--line2:#D8D4C6;
+  --rose:#4453D6;--rose-dark:#2F3BB0;--rose-soft:#E6E9FC;--display:"Bricolage Grotesque",Inter,system-ui,sans-serif;
   --ok:#1C6A50;--ok-bg:#E8F4EE;--ok-line:#B9DDCB;
   --bad:#B42318;--bad-bg:#FDEEEC;--bad-line:#F4C7C1;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -398,22 +398,22 @@
 /* ===== v5: personal "rose" theme by Eva Godes Girard ===== */
 .app{font-family:Inter,system-ui,sans-serif}
 .h1,.h1-md,.h2,.m-title,.wordmark,.brand-name{font-family:var(--display);letter-spacing:-.02em}
-.topbar{background:rgba(251,246,244,.95)}
+.topbar{background:rgba(247,245,239,.95)}
 .mark{background:var(--rose);border-radius:50%}
 .btn{border-radius:999px}
 .btn-primary,.app a.btn-primary{background:var(--rose);color:#fff}
 .btn-primary:hover,.app a.btn-primary:hover{background:var(--rose-dark)}
 .btn-secondary{border-radius:999px}
 .session-card,.mcard,.card,.tk,.panel{border-radius:26px}
-.session-card,.mcard{box-shadow:0 1px 2px rgba(58,34,40,.04),0 14px 34px -20px rgba(168,90,105,.35)}
-.progress-strip{background:rgba(251,246,244,.97)}
+.session-card,.mcard{box-shadow:0 1px 2px rgba(30,42,68,.05),0 14px 34px -20px rgba(68,83,214,.35)}
+.progress-strip{background:rgba(247,245,239,.97)}
 .bar>span{background:var(--rose)}
 .badge-avail{background:var(--rose-soft);color:var(--acc-ink)}
 .score-xl{font-family:var(--display);color:var(--rose)}
 
 /* hero */
-.hero-rose{margin-top:28px;background:var(--rose-soft);border-radius:36px;padding:56px 56px 48px;position:relative;overflow:hidden}
-.wordmark{font-size:clamp(72px,14vw,176px);line-height:.86;font-weight:800;color:#BE6F7E;margin:0;letter-spacing:-.05em}
+.hero-rose{margin-top:28px;background-color:#E9ECFD;background-image:linear-gradient(rgba(68,83,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(68,83,214,.08) 1px,transparent 1px);background-size:26px 26px;border-radius:36px;padding:56px 56px 48px;position:relative;overflow:hidden}
+.wordmark{font-size:clamp(72px,14vw,176px);line-height:.86;font-weight:800;color:var(--rose);margin:0;letter-spacing:-.05em}
 .hero-tag{font-family:var(--display);font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:18px}
 .signature{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink2);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;align-self:flex-start}
 .signature b{font-weight:650;color:var(--ink)}
@@ -451,3 +451,56 @@
 @media (max-width:1100px){.hide-md{display:none}}
 @media (max-width:960px){.session-grid{grid-template-columns:1fr}.lmap.six{grid-template-columns:1fr}}
 @media (max-width:640px){.session-card.is-locked.wide{padding:20px}.navbtn{padding:0 10px}}
+
+/* ===== v7: notebook theme, Memo the memory brain, doodles, flip cards ===== */
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .08em}
+.mark.mark-brain{background:none;width:40px;height:34px;border-radius:0}
+.mark-brain svg{display:block}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.tchip .doodle,.tool-tag .doodle{flex:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center}
+.hero-memo{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-brain{background:none;border:0;padding:6px;cursor:pointer;border-radius:24px;line-height:0}
+.hero-brain:hover .brain{transform:rotate(-4deg) scale(1.03)}
+.brain{transition:transform .2s ease}
+.memo-bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px 14px;font-size:14px;line-height:1.45;font-weight:550;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.memo-bubble.big{font-size:14.5px;max-width:290px}
+.memo-bubble.big::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.memo-total{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.memo-meter{display:block;height:8px;border-radius:99px;background:rgba(30,42,68,.12);overflow:hidden;width:64px}
+.memo-meter.wide{width:100%;max-width:240px;height:10px}
+.memo-meter>span{display:block;height:100%;background:linear-gradient(90deg,var(--rose),#8E97F2);border-radius:99px;transition:width .5s ease}
+/* floating Memo on session pages */
+.memo{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+.memo[hidden]{display:none}
+.memo>*{pointer-events:auto}
+.memo .memo-bubble{max-width:240px;animation:pop .25s ease}
+.memo .memo-bubble.happy,.memo .memo-bubble.party{border-color:#1C6A50;box-shadow:3px 3px 0 #1C6A50}
+.memo .memo-bubble.oops{border-color:#B42318;box-shadow:3px 3px 0 #B42318}
+.memo-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:8px 10px 8px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.memo-score{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.bounce .brain,.hero-brain.bounce .brain{animation:boing .5s ease}
+.memo-spark{animation:twinkle 1.2s ease-in-out infinite}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.12,.9)}60%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+/* flip memory cards */
+.flip-grid>li{display:flex}
+.flip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;perspective:900px;border-radius:16px}
+.flip:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.flip-in{display:grid;height:100%;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;background:#fff;border:1px solid var(--line);border-top-width:4px;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:200px}
+.face.front{align-items:flex-start;background-image:repeating-linear-gradient(transparent 0 27px,rgba(68,83,214,.09) 27px 28px)}
+.face.back{transform:rotateY(180deg)}
+.doodle-big{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:4px}
+.flip:hover .doodle-big{transform:rotate(-6deg)}
+.doodle-big{transition:transform .2s ease}
+.flip-hint{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--ink3)}
+/* confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti span{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{top:105%;transform:rotate(540deg) translateX(40px)}}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:20px}.hero-memo .brain{width:130px;height:auto}.memo-bubble.big{max-width:100%}}
+@media (max-width:640px){.memo{right:8px;bottom:8px;gap:6px}.memo-btn{flex-direction:row;padding:4px 10px 4px 4px;border-radius:999px;gap:6px}.memo-btn .brain{width:40px;height:auto}.memo-btn .memo-meter{display:none}.memo .memo-bubble{max-width:220px;font-size:13px;padding:8px 12px}.face{min-height:0}.mark.mark-brain{width:34px}.mark-brain svg{width:34px;height:auto}}
+@media (prefers-reduced-motion:reduce){.flip-in,.brain,.doodle-big{transition:none}.bounce .brain,.hero-brain.bounce .brain,.memo-spark,.memo .memo-bubble{animation:none}}
