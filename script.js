@@ -364,14 +364,131 @@
     ]
   };
 
-  var SESSIONS = { s01: S01, s02: S02, s03: S03 };
-  var ROUTES = { "#/session": "s01", "#/s01": "s01", "#/s02": "s02", "#/s03": "s03" };
+  /* ================= SESSION 04 · Vitaliy Nechaev, Cape.io ================= */
+  var S04 = {
+    id: "s04", num: "04", route: "s04", storeKey: "edl-best-s04",
+    title: "What We’re Seeing in 2026, and What’s Coming in 2027", date: "20 November", speaker: "Vitaliy Nechaev · Cape.io",
+    cardSpeakers: "with Vitaliy Nechaev · Head of ASEAN, Cape.io",
+    cardDesc: "Plan your first years in Asia, then launch NoteSwap across ASEAN with creative automation.",
+    eyebrow: "Session 04 · 20 November · Cape.io",
+    lede: "You have graduated, moved to Singapore, and you are taking NoteSwap to Southeast Asia. Read the five ideas below, then use Vitaliy’s career rules and Cape’s creative platform in five quick missions.",
+    credits: 'Speaker: Vitaliy Nechaev, Head of ASEAN at Cape.io. Content from his talk “What we’re seeing in 2026 and what is coming in 2027” (ESSEC). The salary figures come from the Singapore work-pass table he showed (Professional Services). The Cape.io figures are the company’s own. More: <a href="https://www.cape.io" target="_blank" rel="noopener">cape.io</a>.',
+    ideasHint: "Career, timing, Asia, workflow, versioning",
+    mapTitle: "From your career to your campaign",
+    prose: "Vitaliy’s advice starts with you: market rules change every 10 years, careers and relationships compound, and young people should be where the growth is, in Asia. Then the business: B2B deals take a year from first coffee to cash, so start early and go where competition is thin. Finally the tool: Cape.io lets one team plan, create, personalise, publish and measure campaigns at scale, so people spend their time on ideas rather than on resizing ads.",
+    missions: [
+      { id: "m1", key: "Career math", c: C.violet, title: "Plan your first five years", type: "choice",
+        milestone: "Career Plan Drafted",
+        idea: "Careers compound. In Vitaliy’s story, 5 years and 5 jobs meant 5x the salary, and relationships turned a $1.0M projection into $11.5M.",
+        takeaway: "Move, learn and meet people: skills, salary and network grow together. And under the AI and meme hype, the real value is data.",
+        scenario: "You are starting your career in Singapore and want to plan your first five years like Vitaliy did.",
+        steps: [
+          { q: "What was Vitaliy’s rule from his own first years?", correct: 1,
+            options: [{ label: "5 years in 1 job = a safe, stable salary", why: "He did the opposite: changing jobs is what made his salary grow." },
+                      { label: "5 years = 5 jobs = 5x the salary", why: "His slide: Microsoft, then Xerox and more. Each move raised his pay and his skills." },
+                      { label: "Never change jobs before 5 years", why: "His point was that moving often, early on, pays off." }] },
+          { q: "His deal was projected at $1.0M and ended at $11.5M. Which book on the slide explains how?", correct: 2,
+            options: [{ label: "The Lean Startup: ship fast and iterate", why: "Not on the slide. His point was about people, not product cycles." },
+                      { label: "Zero to One: build a monopoly", why: "Not on the slide. The gap came from relationships." },
+                      { label: "Never Eat Alone (Keith Ferrazzi): success comes from relationships", why: "Coffees, dinners and flights with clients turned $1.0M into $11.5M." }] },
+          { q: "On his iceberg, AI and memes are what everyone sees. What is the bigger part underneath?", correct: 0,
+            options: [{ label: "Data", why: "The hype is on top; the value sits in the data underneath." },
+                      { label: "Hardware", why: "He did build a $20,000 workstation, but the iceberg’s base was data." },
+                      { label: "Hashtags", why: "Hashtags are the visible part. The base was data." }] },
+          { q: "To stay in Singapore at 25 (Professional Services), which monthly salary range did the slide show?", correct: 1,
+            options: [{ label: "3,000 – 5,000 SGD", why: "Too low for the salary criterion he showed." },
+                      { label: "7,010 – 11,014 SGD", why: "That range earns 10 to 20 points on the salary criterion of Singapore’s work-pass scoring (65th to 90th percentile of local professionals)." },
+                      { label: "15,000 – 20,000 SGD", why: "Higher than the range on the slide." }] }
+        ],
+        map: { role: "Careers and relationships compound.", link: "→ Start early" } },
+      { id: "m2", key: "Time machine", c: C.amber, title: "From coffee to cash", type: "seq",
+        milestone: "Deal Timeline Mapped",
+        idea: "In B2B, money arrives long after the first meeting: a first contact in June 2027 can mean cash in the bank only in June 2028.",
+        takeaway: "A full year from first contact to cash. Start building relationships now, and plan how you will live until the money arrives.",
+        scenario: "You launch your own agency in 2027 and your first big client says yes. Put the deal in order.",
+        instr: "Tap the four steps of the deal in order. A wrong tap costs a point.",
+        start: "What happens first?", doneMsg: "Deal complete: twelve months from first coffee to cash.",
+        poolDone: "All four steps placed.", seqEmpty: "Your deal builds up here.", seqLabel: "Your deal so far",
+        wrong: function (info) { return "first comes “" + info.t + "” (" + info.d.charAt(0).toLowerCase() + info.d.slice(1) + ")."; },
+        order: ["contact", "po", "invoice", "cash"],
+        shown: ["invoice", "cash", "contact", "po"],
+        info: {
+          contact: { t: "First contact", d: "June 2027: the first coffee meeting" },
+          po: { t: "Purchase order: $100,000", d: "January 2028: the client commits" },
+          invoice: { t: "Invoice", d: "March 2028: you bill the work" },
+          cash: { t: "+$100,000 in the bank", d: "June 2028: the client finally pays" }
+        },
+        mistakeQ: "What comes next in the deal?",
+        map: { role: "A year from first coffee to cash.", link: "→ Plan for the wait" } },
+      { id: "m3", key: "Asia moves", c: C.slate, title: "Make your moves", type: "pick",
+        milestone: "Network Growing",
+        idea: "When you are young, be in Asia. Go where competition is thin, not where the crowd is, and invest in people: your network is the only asset that follows you from job to job.",
+        takeaway: "Asia while you are young, thin competition, real face time, and a network you keep for life.",
+        scenario: "You list the moves for your first years in Southeast Asia. Which ones follow Vitaliy’s advice?",
+        instr: "Tap the six moves Vitaliy recommends. Each move that goes against his advice costs a point.",
+        start: "Tap a move to test it.", doneMsg: "All six moves found.",
+        okMsg: "Yes: that’s Vitaliy’s advice.", badTag: "✕ Not his advice", badQ: "A move against his advice",
+        items: [
+          { id: "asia", good: true, tag: "Be in Asia", text: "Move to Asia while you are young" },
+          { id: "crowd", good: false, text: "Launch where the crowd already is", why: "Go where competition is thin, not where the crowd already is." },
+          { id: "thin", good: true, tag: "Thin competition", text: "Pick a market where competition is thin" },
+          { id: "face", good: true, tag: "Face time", text: "Say yes to coffees, dinners and flights with clients" },
+          { id: "stay", good: false, text: "Find one job and stay ten years", why: "Market rules change every 10 years; moving is what grew his salary 5x." },
+          { id: "keep", good: true, tag: "Network follows you", text: "Keep in touch with former colleagues and clients" },
+          { id: "grow", good: true, tag: "1 → 20 → 100", text: "Win 1 customer, then 20, then 100" },
+          { id: "cv", good: false, text: "Skip networking: your CV speaks for itself", why: "Your network is the only asset that follows you from job to job." },
+          { id: "gtm", good: true, tag: "Show your vision", text: "Send him a one-slide ASEAN go-to-market plan" }
+        ],
+        map: { role: "Asia, thin competition, a network for life.", link: "→ Scale the launch" } },
+      { id: "m4", key: "Cape workflow", c: C.blue, title: "Run the campaign", type: "seq",
+        milestone: "Campaign Live",
+        idea: "Great ideas need scale. Cape.io runs a campaign from one place: plan it, create templates, personalise, publish to every network, then measure and improve.",
+        takeaway: "One platform, one flow. Cape says automation cuts manual ad production by 70% and, with more time for creative work, lifts ad performance by 30%.",
+        scenario: "NoteSwap launches in Singapore, Malaysia and Thailand at the same time, with one small team using Cape.io.",
+        instr: "Tap the five steps in the order a campaign runs in Cape. A wrong tap costs a point.",
+        start: "Which step comes first?", doneMsg: "Campaign live: plan, create, personalise, publish, improve.",
+        poolDone: "All five steps placed.", seqEmpty: "Your campaign builds up here.", seqLabel: "Your campaign so far",
+        wrong: function (info) { return "first you " + info.t.charAt(0).toLowerCase() + info.t.slice(1) + ": " + info.d.charAt(0).toLowerCase() + info.d.slice(1) + "."; },
+        order: ["plan", "templates", "personalise", "publish", "monitor"],
+        shown: ["publish", "monitor", "plan", "personalise", "templates"],
+        info: {
+          plan: { t: "Plan your campaign", d: "Set it up in one unified marketing platform" },
+          templates: { t: "Create interactive templates", d: "Build them in Cape’s Creative Command Centre" },
+          personalise: { t: "Hyper-personalise the offer", d: "Geo-target, show price changes or seats left" },
+          publish: { t: "Publish everywhere", d: "Send it to Meta, TikTok, Google, X and more" },
+          monitor: { t: "Monitor and improve", d: "A/B test, track impressions, clicks, CTR and engagement" }
+        },
+        mistakeQ: "What comes next in the campaign?",
+        map: { role: "Plan, create, personalise, publish, improve.", link: "→ Version every ad" } },
+      { id: "m5", key: "Creative versions", c: C.berry, title: "Version every ad", type: "sort",
+        milestone: "Ready for Every Market",
+        idea: "Build once, scale endlessly: feed-powered creative updates prices, products and locations automatically, and versioning adapts each ad to the offer, theme and market.",
+        takeaway: "Connect live data once, and every version stays on-brand and up to date in every market, without redrawing each ad.",
+        scenario: "Your NoteSwap template is ready. Each ad now needs its own version. What kind of change is each one?",
+        choices: [{ id: "offer", label: "Tailor offer" }, { id: "product", label: "Refresh product" }, { id: "theme", label: "Adapt theme" }, { id: "local", label: "Localize" }],
+        items: [
+          { id: "deadline", text: "Add “Offer ends Friday” and the legal disclaimer", a: "offer", why: "Deadlines, sublines and disclaimers tailor the offer and create urgency." },
+          { id: "price", text: "Show the new price from the live pricing feed", a: "product", why: "Live pricing is a product detail that updates from the feed." },
+          { id: "lunar", text: "Switch to Lunar New Year colours", a: "theme", why: "Seasonal colours and visuals adapt the brand theme." },
+          { id: "thai", text: "Translate into Thai with a local promotion", a: "local", why: "Language and local promotions localize the campaign." },
+          { id: "premium", text: "Swap the Basic plan for Premium, with its picture", a: "product", why: "Product names and images are refreshed to match what you sell." },
+          { id: "campus", text: "Add the Kuala Lumpur partner campus details", a: "local", why: "Store or partner details make a global campaign feel local." },
+          { id: "logo", text: "Use the “NoteSwap Campus” sub-brand logo", a: "theme", why: "Logos and visual themes adapt to sub-brands." },
+          { id: "dates", text: "Change the campaign dates", a: "offer", why: "Campaign dates are part of tailoring the offer." }
+        ],
+        map: { role: "One template, every market.", link: "NoteSwap is live across ASEAN" } }
+    ]
+  };
+
+  var SESSIONS = { s01: S01, s02: S02, s03: S03, s04: S04 };
+  var ROUTES = { "#/session": "s01", "#/s01": "s01", "#/s02": "s02", "#/s03": "s03", "#/s04": "s04" };
 
   /* ================= DOODLES: one hand-drawn symbol per mission ================= */
   var ICO = {
     s01: ["palette", "code", "branch", "rocket", "db"],
     s02: ["sliders", "chain", "search", "bulb", "eye"],
-    s03: ["globe", "people", "shield", "sparkle", "megaphone"]
+    s03: ["globe", "people", "shield", "sparkle", "megaphone"],
+    s04: ["coffee", "calendar", "plane", "layers", "copies"]
   };
   Object.keys(ICO).forEach(function (k) { SESSIONS[k].missions.forEach(function (m, i) { m.ico = ICO[k][i]; }); });
   var DOODLES = {
@@ -389,6 +506,11 @@
     people: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5M15 14.3c2.6-.4 4.9 1 5.5 4.2"/>',
     shield: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     sparkle: '<path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    coffee: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.6 1 .6 1.5 0 2.5M11.5 3.5c-.6 1 .6 1.5 0 2.5"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h3M13 14h3M8 17h3"/>',
+    plane: '<path d="M3 13.5l7-1.5 5.5-7.5c.8-1 2.5-.4 2.3.9L16.5 12l4 2.5-.8 1.8-5-1-3 5.2-1.7-.4.6-5.8-6.4.2z"/>',
+    layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
+    copies: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path d="M11 12.5h6M11 15.5h4"/>',
     megaphone: '<path d="M3 10v4h3l7 4V6l-7 4H3zM16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/>'
   };
   function doodle(name, size) {
@@ -452,19 +574,47 @@
     clearTimeout(memo.timer);
     if (show) memo.timer = setTimeout(function () { updateMemo(false); }, 4300 - (Date.now() - memo.at));
   }
-  function confetti() {
-    try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
-    var box = document.createElement("div"), cols = ["#4453D6", "#FFC93C", "#5B4FC4", "#1D5BD8", "#9A5B00", "#C9C4FF", "#1C6A50"];
-    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 40; i++) {
-      var p = document.createElement("span");
-      p.style.left = Math.random() * 100 + "%"; p.style.background = cols[i % cols.length];
-      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.animationDuration = (1.6 + Math.random()) + "s";
-      p.style.transform = "rotate(" + Math.round(Math.random() * 360) + "deg)";
+  function confetti(big) {
+    var calm = false;
+    try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var box = document.createElement("div"), cols = ["#4453D6", "#FFC93C", "#5B4FC4", "#1D5BD8", "#FF8FA6", "#C9C4FF", "#1C6A50", "#FF7A45"];
+    var n = big ? 130 : 36;
+    box.className = "confetti" + (calm ? " calm" : "") + (big ? "" : " small"); box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement("span"), w = 7 + Math.round(Math.random() * 7);
+      p.style.left = Math.random() * 100 + "%";
+      if (calm) p.style.top = (5 + Math.random() * 60) + "%";
+      p.style.background = cols[i % cols.length];
+      p.style.width = w + "px"; p.style.height = (i % 3 === 0 ? w : Math.round(w * 1.6)) + "px";
+      if (i % 3 === 0) p.style.borderRadius = "50%";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80).toFixed(0) + "px");
+      p.style.setProperty("--spin", (360 + Math.random() * 720).toFixed(0) + "deg");
+      p.style.animationDelay = (Math.random() * (big ? 0.9 : 0.3)).toFixed(2) + "s";
+      p.style.animationDuration = (calm ? 1.8 : (big ? 2.4 : 1.6) + Math.random() * 1.2).toFixed(2) + "s";
       box.appendChild(p);
     }
     document.body.appendChild(box);
-    setTimeout(function () { box.remove(); }, 3200);
+    setTimeout(function () { box.remove(); }, big ? 4600 : 3200);
+  }
+  var celebEl = null, celebTimer = null;
+  function celebrate(S, e) {
+    closeCelebrate();
+    celebEl = document.createElement("div");
+    celebEl.className = "celebrate";
+    celebEl.setAttribute("role", "status");
+    celebEl.innerHTML = '<div class="celebrate-card">' + brainSvg("party", 120) +
+      '<p class="label">Session ' + esc(S.num) + ' complete</p>' +
+      '<p class="celebrate-score">' + e.total + ' <span>/ ' + e.maxTotal + '</span></p>' +
+      '<p class="muted small">' + (e.total === e.maxTotal ? "Perfect score! Memo will never forget this one." : "Well done! Every point is now in memory.") + '</p>' +
+      '<div class="actions" style="justify-content:center"><button class="btn btn-primary" type="button" data-act="seeresults">See my results</button>' +
+      '<button class="btn btn-secondary" type="button" data-act="closecelebrate">Close</button></div></div>';
+    document.body.appendChild(celebEl);
+    var b = celebEl.querySelector("button"); if (b) b.focus({ preventScroll: true });
+    celebTimer = setTimeout(closeCelebrate, 7000);
+  }
+  function closeCelebrate() {
+    clearTimeout(celebTimer);
+    if (celebEl) { celebEl.remove(); celebEl = null; }
   }
   var brandMark = document.querySelector(".mark");
   if (brandMark) { brandMark.innerHTML = brainSvg("idle", 38); brandMark.classList.add("mark-brain"); }
@@ -486,7 +636,7 @@
     return m.steps.length;
   }
 
-  var state = { view: "home", g: {}, best: {}, msg: {}, flip: {}, done: {}, tip: 0 };
+  var state = { view: "home", g: {}, best: {}, msg: {}, flip: {}, done: {}, mdone: {}, tip: 0 };
   Object.keys(SESSIONS).forEach(function (k) { state.g[k] = blankSession(SESSIONS[k]); state.best[k] = loadBest(SESSIONS[k]); });
 
   function evalMission(m, s) {
@@ -514,13 +664,22 @@
   function afterChange(S) {
     var e = evalSession(S), b = state.best[S.id];
     if (e.allDone && (b == null || e.total > b)) { state.best[S.id] = e.total; saveBest(S, e.total); }
-    if (e.allDone && !state.done[S.id]) {
+    var newlyDone = null;
+    S.missions.forEach(function (m, i) {
+      var k = S.id + m.id;
+      if (e.r[i].done && !state.mdone[k]) { state.mdone[k] = true; newlyDone = { m: m, r: e.r[i] }; }
+    });
+    var sessionDone = e.allDone && !state.done[S.id];
+    if (sessionDone) {
       state.done[S.id] = true;
       memo.mood = "party"; memo.text = "Session complete! " + e.total + " / " + e.maxTotal + " points in memory."; memo.at = Date.now(); memo.n++;
-      setTimeout(confetti, 50);
+    } else if (newlyDone) {
+      memo.mood = "party"; memo.text = "Mission complete! " + newlyDone.r.score + " / " + newlyDone.r.max + " points."; memo.at = Date.now(); memo.n++;
     }
     render();
     updateMemo(true);
+    if (sessionDone) { confetti(true); setTimeout(function () { celebrate(S, e); }, 350); }
+    else if (newlyDone) confetti(false);
   }
   function findMission(el) {
     var S = SESSIONS[el.dataset.s]; if (!S) return null;
@@ -574,7 +733,7 @@
     },
     retry: function (el) {
       var S = SESSIONS[el.dataset.s]; if (!S) return;
-      state.g[S.id] = blankSession(S); state.done[S.id] = false; memo.text = "";
+      state.g[S.id] = blankSession(S); state.done[S.id] = false; S.missions.forEach(function (m) { state.mdone[S.id + m.id] = false; }); memo.text = "";
       Object.keys(state.msg).forEach(function (k) { if (k.indexOf(S.id) === 0) delete state.msg[k]; });
       render(); window.scrollTo({ top: 0, behavior: "smooth" });
     },
@@ -592,6 +751,12 @@
       app.querySelectorAll('.flip[data-s="' + S.id + '"]').forEach(function (c) { c.classList.toggle("is-flipped", !all); c.setAttribute("aria-expanded", String(!all)); });
       el.textContent = all ? "Show all" : "Hide all";
     },
+    seeresults: function () {
+      closeCelebrate();
+      var t = document.getElementById("results");
+      if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+    },
+    closecelebrate: function () { closeCelebrate(); },
     memotip: function () { state.tip = (state.tip + 1) % TIPS.length; memoSay("happy", TIPS[state.tip]); },
     hometip: function () {
       state.tip = (state.tip + 1) % TIPS.length; render();
@@ -644,16 +809,16 @@
         '<p class="lede">One page per guest speaker session. Read the key ideas, then play five quick missions that put them to work. Every answer gets instant feedback.</p>' +
         '<span class="signature"><span class="sig-dot" aria-hidden="true">EG</span>A project by <b>Eva Godes Girard</b></span>' +
         '<div class="hero-actions"><button class="btn btn-primary btn-lg" type="button" data-act="jump" data-target="sessions">Choose a session ' + icon("M12 5v14M6 13l6 6 6-6", 18) + '</button>' +
-        '<span class="meta">3 sessions · 15 missions · about 15 minutes each</span></div>' +
+        '<span class="meta">4 sessions · 20 missions · about 15 minutes each</span></div>' +
       '</div>' + heroMemo() + '</div></section></div>' +
       '<div style="height:56px"></div>' +
       '<section class="wrap section" id="sessions" aria-labelledby="sessions-h" style="scroll-margin-top:90px">' +
         '<h2 class="label" id="sessions-h" style="margin-bottom:16px">Sessions</h2>' +
-        '<div class="session-grid">' + sessionCard(S01, false) + sessionCard(S02, false) + sessionCard(S03, true) +
-          '<article class="session-card is-locked" aria-labelledby="s04-h">' +
-            '<div class="card-top"><span class="num">Session 04</span><span class="badge badge-lock">Locked</span></div>' +
+        '<div class="session-grid">' + sessionCard(S01, false) + sessionCard(S02, false) + sessionCard(S03, false) + sessionCard(S04, true) +
+          '<article class="session-card is-locked wide" aria-labelledby="s05-h">' +
+            '<div class="card-top"><span class="num">Session 05</span><span class="badge badge-lock">Locked</span></div>' +
             '<div class="lock-ico" aria-hidden="true">' + LOCK + '</div>' +
-            '<div class="stack g4" style="flex:1"><h3 class="h2" id="s04-h">Coming soon</h3><p class="muted small">Opens after the next guest speaker session.</p></div>' +
+            '<div class="stack g4" style="flex:1"><h3 class="h2" id="s05-h">Coming soon</h3><p class="muted small">Opens after the next guest speaker session.</p></div>' +
           '</article>' +
         '</div>' +
       '</section>' +
@@ -680,7 +845,7 @@
     var items = m.items.map(function (x) {
       var t = !!s.tapped[x.id];
       return '<button class="tap' + (t ? (x.good ? " is-ok" : " is-bad") : "") + '" type="button" data-act="pick"' + attrs(S, m) + ' data-id="' + x.id + '"' + (t || r.done ? " disabled" : "") + '>' +
-        '<span>' + esc(x.text) + '</span>' + (t ? '<span class="tap-tag">' + (x.good ? "✓ " + esc(x.tag) : (m.okMsg ? "✕ Weak signal" : "✕ Vague")) + '</span>' : "") + '</button>';
+        '<span>' + esc(x.text) + '</span>' + (t ? '<span class="tap-tag">' + (x.good ? "✓ " + esc(x.tag) : (m.badTag || (m.okMsg ? "✕ Weak signal" : "✕ Vague"))) + '</span>' : "") + '</button>';
     }).join("");
     return '<div class="tap-grid" role="group" aria-labelledby="' + S.id + m.id + '-h">' + items + '</div>' + msgLine(S, m, r.done ? m.doneMsg : m.start);
   }
@@ -754,7 +919,7 @@
     S.missions.forEach(function (m, i) {
       var s = g[m.id];
       function add(o) { o.m = m; o.i = i; out.push(o); }
-      if (m.type === "pick") m.items.forEach(function (x) { if (!x.good && s.tapped[x.id]) add({ q: m.okMsg ? "A weak signal you picked" : "A vague line in your prompt", yours: "“" + x.text + "”", correct: "Leave it out", why: x.why }); });
+      if (m.type === "pick") m.items.forEach(function (x) { if (!x.good && s.tapped[x.id]) add({ q: m.badQ ? m.badQ : m.okMsg ? "A weak signal you picked" : "A vague line in your prompt", yours: "“" + x.text + "”", correct: "Leave it out", why: x.why }); });
       if (m.type === "sort") m.items.forEach(function (x) { var a = s.ans[x.id]; if (a && a !== x.a) add({ q: "“" + x.text + "”", yours: labelOf(m, a), correct: labelOf(m, x.a), why: x.why }); });
       if (m.type === "seq") s.wrong.forEach(function (w) { add({ q: m.mistakeQ, yours: m.info[w.tapped].t, correct: m.info[w.expected].t, why: m.info[w.expected].d + "." }); });
       if (m.type === "choice") s.p.forEach(function (p, j) { var st = m.steps[j]; if (p !== st.correct) add({ q: st.q, yours: st.options[p].label, correct: st.options[st.correct].label, why: st.options[st.correct].why }); });
@@ -826,9 +991,9 @@
 
   function viewSoon() {
     return '<section class="wrap page fade"><div class="card locked-card"><span class="lock-xl" aria-hidden="true">' + LOCK + '</span>' +
-      '<p class="eyebrow">Session 04</p><h1 class="h1-md">Coming soon</h1>' +
+      '<p class="eyebrow">Session 05</p><h1 class="h1-md">Coming soon</h1>' +
       '<p class="lede" style="max-width:460px">This page opens after the next guest speaker session, with the same format: five ideas to remember, then five quick missions.</p>' +
-      '<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#/s03">Go to Session 03</a><a class="btn btn-secondary" href="#/">Back to home</a></div></div></section>';
+      '<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#/s04">Go to Session 04</a><a class="btn btn-secondary" href="#/">Back to home</a></div></div></section>';
   }
 
   /* ================= LIKES & COMMENTS (Supabase) ================= */
@@ -933,9 +1098,11 @@
     var S = SESSIONS[view];
     memo.text = ""; updateMemo(false);
     document.querySelectorAll(".confetti").forEach(function (c) { c.remove(); });
+    closeCelebrate();
     document.title = S ? "Session " + S.num + " · " + S.title + " · ESSEC Digital Lab" : (view === "soon" ? "Coming soon · ESSEC Digital Lab" : "ESSEC Digital Lab · Eva Godes Girard");
   }
 
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && celebEl) closeCelebrate(); });
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest("[data-act]");
     if (!el || el.disabled) return;
